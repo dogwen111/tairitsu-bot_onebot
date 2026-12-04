@@ -1,6 +1,7 @@
 import { streamText, type LanguageModel } from "ai";
 import type { Obs } from "../obs/index.js";
 import type { ToneConfig } from "../config.js";
+import { NON_THINKING_PROVIDER_OPTIONS } from "./provider-options.js";
 
 /** Minimal dependency surface of fraq Session.reply (decoupled for testability). */
 export interface ReplySession {
@@ -27,11 +28,9 @@ export interface TonePassResult {
   durationMs: number;
 }
 
-/** DeepSeek non-thinking providerOptions: tone pass forces non-thinking mode (fast, stable, no fact drift). */
+/** Tone pass forces non-thinking mode (fast, stable, no fact drift), for any provider. */
 function nonThinkingProviderOptions() {
-  return {
-    deepseek: { thinking: { type: "disabled" as const } },
-  };
+  return NON_THINKING_PROVIDER_OPTIONS;
 }
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));

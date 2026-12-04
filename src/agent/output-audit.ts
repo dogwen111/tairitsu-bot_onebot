@@ -3,6 +3,7 @@ import type { LanguageModel } from "ai";
 import { z } from "zod";
 import type { SecurityConfig } from "../config.js";
 import { OUTPUT_AUDIT_PROMPT } from "../prompt/audit.js";
+import { NON_THINKING_PROVIDER_OPTIONS } from "./provider-options.js";
 
 const auditSchema = z.object({
   passed: z.boolean(),
@@ -32,9 +33,7 @@ export async function runOutputAudit(o: {
     maxOutputTokens: o.config.auditMaxOutputTokens,
     timeout: o.config.auditTimeoutMs,
     maxRetries: 0,
-    providerOptions: {
-      deepseek: { thinking: { type: "disabled" as const } },
-    },
+    providerOptions: NON_THINKING_PROVIDER_OPTIONS,
   });
 
   return {

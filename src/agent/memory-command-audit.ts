@@ -3,6 +3,7 @@ import type { LanguageModel } from "ai";
 import { z } from "zod";
 import type { SecurityConfig } from "../config.js";
 import { MEMORY_COMMAND_AUDIT_PROMPT } from "../prompt/memory-command-audit.js";
+import { NON_THINKING_PROVIDER_OPTIONS } from "./provider-options.js";
 
 const auditSchema = z.object({
   passed: z.boolean(),
@@ -35,9 +36,7 @@ export async function runMemoryCommandAudit(o: {
     maxOutputTokens: o.config.auditMaxOutputTokens,
     timeout: o.config.auditTimeoutMs,
     maxRetries: 0,
-    providerOptions: {
-      deepseek: { thinking: { type: "disabled" as const } },
-    },
+    providerOptions: NON_THINKING_PROVIDER_OPTIONS,
   });
 
   return result.output;
